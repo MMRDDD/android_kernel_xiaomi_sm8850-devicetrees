@@ -149,6 +149,7 @@ _platform_map = {
             {"name": "popsicle-sm8850-overlay.dtbo"},
             {"name": "pudding-sm8850-overlay.dtbo"},
             {"name": "nezha-sm8850-overlay.dtbo"},
+            {"name": "byron-sm8850-overlay.dtbo"},
         ],
         "binary_compatible_with": ["alor", "alor-interposer", "chora", "ravelin", "bourtzi"],
     },
@@ -356,6 +357,47 @@ _platform_map = {
         ],
         "dtbo_list": [
             {"name": "popsicle-sm8850-overlay.dtbo"},
+        ],
+    },
+    "byron": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "canoe.dtb"},
+            {
+                "name": "canoep.dtb",
+                "apq": True,
+            },
+            {
+                "name": "canoep-tp.dtb",
+                "apq": True,
+            },
+            {
+                "name": "canoep-tp-v2.dtb",
+                "apq": True,
+            },
+            {
+                "name": "canoep-v2.dtb",
+                "apq": True,
+            },
+            {"name": "canoe-tp.dtb"},
+            {"name": "canoe-tp-v2.dtb"},
+            {"name": "canoe-v2.dtb"},
+            {"name": "whale.dtb"},
+            {
+                "name": "whalep.dtb",
+                "apq": True,
+            },
+            {
+                "name": "canoep-sg.dtb",
+                "apq": True,
+            },
+            {
+                "name": "canoep-sg-v2.dtb",
+                "apq": True,
+            },
+        ],
+        "dtbo_list": [
+            {"name": "byron-sm8850-overlay.dtbo"},
         ],
     },
     "alor": {

@@ -5,6 +5,7 @@ dtbo-$(CONFIG_ARCH_CANOE) += display/canoe-sde.dtbo \
 		display/pudding-sde-display-mtp-overlay.dtbo \
 		display/myron-sde-display-mtp-overlay.dtbo \
 		display/pandora-sde-display-mtp-overlay.dtbo \
+		display/byron/byron-sde-display-mtp-overlay.dtbo \
 		display/canoe-sde-display-rumi-overlay.dtbo\
 		display/canoe-sde-display-cdp-overlay.dtbo \
 		display/canoe-sde-display-mtp-overlay.dtbo \
