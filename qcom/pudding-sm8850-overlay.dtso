@@ -15,6 +15,7 @@
 #include "bt/canoe-wcn786x-bt.dtsi"
 #include "camera/pudding-sm8850-camera-sensor.dtsi"
 #include "wlan/canoe-peach-cnss.dtsi"
+#include "display/display/pudding-sde-display.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Pudding based on SM8850";
