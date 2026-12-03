@@ -15,8 +15,8 @@
 #include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include "popsicle-sm8850.dtsi"
 #include "popsicle-charger-common.dtsi"
-#include "popsicle-uwb-common.dtsi"
-#include "popsicle-nxp-nfc-common.dtsi"
+#include "sm8850-uwb-common.dtsi"
+#include "sm8850-nxp-nfc-common.dtsi"
 #include "popsicle-sm8850-touch.dtsi"
 #include "audio/popsicle-audio-mtp.dtsi"
 #include "bt/canoe-peach-bt.dtsi"

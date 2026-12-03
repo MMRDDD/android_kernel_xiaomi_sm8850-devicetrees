@@ -10,7 +10,7 @@
 #include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include "myron-sm8850.dtsi"
 #include "myron-charger-common.dtsi"
-#include "myron-nxp-nfc-common.dtsi"
+#include "sm8850-nxp-nfc-common.dtsi"
 #include "myron-sm8850-touch.dtsi"
 #include "audio/myron-audio-mtp.dtsi"
 #include "bt/canoe-wcn786x-bt.dtsi"

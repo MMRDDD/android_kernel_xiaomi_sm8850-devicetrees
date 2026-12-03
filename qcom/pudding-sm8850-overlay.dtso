@@ -8,7 +8,7 @@
 
 #include <dt-bindings/clock/qcom,rpmh.h>
 #include "pudding-sm8850.dtsi"
-#include "pudding-nfc-common.dtsi"
+#include "sm8850-st-nfc-common.dtsi"
 #include "pudding-charger-common.dtsi"
 #include "pudding-sm8850-touch.dtsi"
 #include "audio/pudding-audio-mtp.dtsi"

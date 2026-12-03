@@ -1,10 +1,6 @@
 /*
-  this file is for attribution only of popsicle
-  And public attribution of xiaomi platforms(like P2)
+  this file is for attribution only of xiaomi platforms(sm8850)
 */
-
-
-
 
 /* Ganges UWB SPI SE Instance */
 &qupv3_se17_spi {

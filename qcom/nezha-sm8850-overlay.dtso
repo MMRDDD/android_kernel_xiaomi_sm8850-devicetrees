@@ -7,9 +7,9 @@
 /plugin/;
 
 #include "nezha-sm8850.dtsi"
-#include "nezha-uwb-common.dtsi"
+#include "sm8850-uwb-common.dtsi"
 #include "nezha-charger-common.dtsi"
-#include "nezha-nfc-common.dtsi"
+#include "sm8850-st-nfc-common.dtsi"
 #include "nezha-sm8850-touch.dtsi"
 
 / {

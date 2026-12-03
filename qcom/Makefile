@@ -53,51 +53,22 @@ canoe-dtb-$(CONFIG_ARCH_CANOE) += \
 	$(call add-overlays, $(CANOE_BOARDS) $(APQ_CANOE_BOARDS),$(CANOE_APQ_BASE_DTB))
 canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(CANOE_BOARDS) $(NOAPQ_CANOE_BOARDS) $(CANOE_BASE_DTB) $(CANOE_APQ_BASE_DTB)
 
-MYRON_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb
+XIAOMI_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb
 MYRON_WHALE_BASE_DTB += whale.dtb whalep.dtb
 
-MYRON_BOARDS += myron-sm8850-overlay.dtbo
+XIAOMI_BOARDS += \
+		myron-sm8850-overlay.dtbo \
+		pudding-sm8850-overlay.dtbo \
+		nezha-sm8850-overlay.dtbo \
+		pandora-sm8850-overlay.dtbo \
+		popsicle-sm8850-overlay.dtbo \
+		byron-sm8850-overlay.dtbo
 MYRON_WHALE_BOARDS += myron-sm8850-whale-overlay.dtbo
 
 canoe-dtb-$(CONFIG_ARCH_CANOE) += \
-	$(call add-overlays, $(MYRON_BOARDS),$(MYRON_BASE_DTB)) \
+	$(call add-overlays, $(XIAOMI_BOARDS),$(XIAOMI_BASE_DTB)) \
 	$(call add-overlays, $(MYRON_WHALE_BOARDS),$(MYRON_WHALE_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(MYRON_BOARDS) $(MYRON_WHALE_BOARDS)
-
-PUDDING_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb
-PUDDING_BOARDS += pudding-sm8850-overlay.dtbo
-
-canoe-dtb-$(CONFIG_ARCH_CANOE) += \
-	$(call add-overlays, $(PUDDING_BOARDS),$(PUDDING_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(PUDDING_BOARDS)
-
-NEZHA_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb
-NEZHA_BOARDS += nezha-sm8850-overlay.dtbo
-
-canoe-dtb-$(CONFIG_ARCH_CANOE) += \
-	$(call add-overlays, $(NEZHA_BOARDS),$(NEZHA_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(NEZHA_BOARDS)
-
-PANDORA_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb
-PANDORA_BOARDS += pandora-sm8850-overlay.dtbo
-
-canoe-dtb-$(CONFIG_ARCH_CANOE) += \
-	$(call add-overlays, $(PANDORA_BOARDS),$(PANDORA_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(PANDORA_BOARDS)
-
-POPSICLE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb
-POPSICLE_BOARDS += popsicle-sm8850-overlay.dtbo
-
-canoe-dtb-$(CONFIG_ARCH_CANOE) += \
-	$(call add-overlays, $(POPSICLE_BOARDS),$(POPSICLE_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(POPSICLE_BOARDS)
-
-BYRON_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb
-BYRON_BOARDS += byron-sm8850-overlay.dtbo
-
-canoe-dtb-$(CONFIG_ARCH_CANOE) += \
-	$(call add-overlays, $(BYRON_BOARDS),$(BYRON_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(BYRON_BOARDS)
+canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(XIAOMI_BOARDS) $(MYRON_WHALE_BOARDS)
 
 ALOR_BASE_DTB += alor.dtb
 ALOR_APQ_BASE_DTB += alorp.dtb alorp-iot.dtb

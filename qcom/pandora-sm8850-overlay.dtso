@@ -14,8 +14,8 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include "pandora-sm8850.dtsi"
-#include "pandora-uwb-common.dtsi"
-#include "pandora-nxp-nfc-common.dtsi"
+#include "sm8850-uwb-common.dtsi"
+#include "sm8850-nxp-nfc-common.dtsi"
 #include "pandora-charger-common.dtsi"
 #include "pandora-sm8850-touch.dtsi"
 #include "audio/pandora-audio-mtp.dtsi"

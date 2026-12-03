@@ -3,7 +3,7 @@
 /*
  * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
  */
-#include "nezha-nfc-pinctrl.dtsi"
+#include "sm8850-nxp-nfc-pinctrl.dtsi"
 
 &soc {
 	st54spi_gpio {

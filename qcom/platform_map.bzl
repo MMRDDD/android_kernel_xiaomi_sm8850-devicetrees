@@ -1,3 +1,40 @@
+_canoe_dtb_list = [
+    # keep sorted
+    {"name": "canoe.dtb"},
+    {
+        "name": "canoep.dtb",
+        "apq": True,
+    },
+    {
+        "name": "canoep-tp.dtb",
+        "apq": True,
+    },
+    {
+        "name": "canoep-tp-v2.dtb",
+        "apq": True,
+    },
+    {
+        "name": "canoep-v2.dtb",
+        "apq": True,
+    },
+    {"name": "canoe-tp.dtb"},
+    {"name": "canoe-tp-v2.dtb"},
+    {"name": "canoe-v2.dtb"},
+    {"name": "whale.dtb"},
+    {
+        "name": "whalep.dtb",
+        "apq": True,
+    },
+    {
+        "name": "canoep-sg.dtb",
+        "apq": True,
+    },
+    {
+        "name": "canoep-sg-v2.dtb",
+        "apq": True,
+    },
+]
+
 _platform_map = {
     "autogvm": {
         "dtb_list": [
@@ -82,42 +119,7 @@ _platform_map = {
         ],
     },
     "canoe": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "canoe.dtb"},
-            {
-                "name": "canoep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp-v2.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-v2.dtb",
-                "apq": True,
-            },
-            {"name": "canoe-tp.dtb"},
-            {"name": "canoe-tp-v2.dtb"},
-            {"name": "canoe-v2.dtb"},
-            {"name": "whale.dtb"},
-            {
-                "name": "whalep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg-v2.dtb",
-                "apq": True,
-            },
-        ],
+        "dtb_list": _canoe_dtb_list,
         "dtbo_list": [
             # keep sorted
             {"name": "canoe-atp-overlay.dtbo"},
@@ -154,248 +156,38 @@ _platform_map = {
         "binary_compatible_with": ["alor", "alor-interposer", "chora", "ravelin", "bourtzi"],
     },
     "myron": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "canoe.dtb"},
-            {
-                "name": "canoep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp-v2.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-v2.dtb",
-                "apq": True,
-            },
-            {"name": "canoe-tp.dtb"},
-            {"name": "canoe-tp-v2.dtb"},
-            {"name": "canoe-v2.dtb"},
-            {"name": "whale.dtb"},
-            {
-                "name": "whalep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg-v2.dtb",
-                "apq": True,
-            },
-        ],
+        "dtb_list": _canoe_dtb_list,
         "dtbo_list": [
             {"name": "myron-sm8850-whale-overlay.dtbo"},
             {"name": "myron-sm8850-overlay.dtbo"},
         ],
     },
     "pudding": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "canoe.dtb"},
-            {
-                "name": "canoep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp-v2.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-v2.dtb",
-                "apq": True,
-            },
-            {"name": "canoe-tp.dtb"},
-            {"name": "canoe-tp-v2.dtb"},
-            {"name": "canoe-v2.dtb"},
-            {"name": "whale.dtb"},
-            {
-                "name": "whalep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg-v2.dtb",
-                "apq": True,
-            },
-        ],
+        "dtb_list": _canoe_dtb_list,
         "dtbo_list": [
             {"name": "pudding-sm8850-overlay.dtbo"},
         ],
     },
     "nezha": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "canoe.dtb"},
-            {
-                "name": "canoep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp-v2.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-v2.dtb",
-                "apq": True,
-            },
-            {"name": "canoe-tp.dtb"},
-            {"name": "canoe-tp-v2.dtb"},
-            {"name": "canoe-v2.dtb"},
-            {"name": "whale.dtb"},
-            {
-                "name": "whalep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg-v2.dtb",
-                "apq": True,
-            },
-        ],
+        "dtb_list": _canoe_dtb_list,
         "dtbo_list": [
             {"name": "nezha-sm8850-overlay.dtbo"},
         ],
     },
     "pandora": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "canoe.dtb"},
-            {
-                "name": "canoep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp-v2.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-v2.dtb",
-                "apq": True,
-            },
-            {"name": "canoe-tp.dtb"},
-            {"name": "canoe-tp-v2.dtb"},
-            {"name": "canoe-v2.dtb"},
-            {"name": "whale.dtb"},
-            {
-                "name": "whalep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg-v2.dtb",
-                "apq": True,
-            },
-        ],
+        "dtb_list": _canoe_dtb_list,
         "dtbo_list": [
             {"name": "pandora-sm8850-overlay.dtbo"},
         ],
     },
     "popsicle": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "canoe.dtb"},
-            {
-                "name": "canoep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp-v2.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-v2.dtb",
-                "apq": True,
-            },
-            {"name": "canoe-tp.dtb"},
-            {"name": "canoe-tp-v2.dtb"},
-            {"name": "canoe-v2.dtb"},
-            {"name": "whale.dtb"},
-            {
-                "name": "whalep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg-v2.dtb",
-                "apq": True,
-            },
-        ],
+        "dtb_list": _canoe_dtb_list,
         "dtbo_list": [
             {"name": "popsicle-sm8850-overlay.dtbo"},
         ],
     },
     "byron": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "canoe.dtb"},
-            {
-                "name": "canoep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-tp-v2.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-v2.dtb",
-                "apq": True,
-            },
-            {"name": "canoe-tp.dtb"},
-            {"name": "canoe-tp-v2.dtb"},
-            {"name": "canoe-v2.dtb"},
-            {"name": "whale.dtb"},
-            {
-                "name": "whalep.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg.dtb",
-                "apq": True,
-            },
-            {
-                "name": "canoep-sg-v2.dtb",
-                "apq": True,
-            },
-        ],
+        "dtb_list": _canoe_dtb_list,
         "dtbo_list": [
             {"name": "byron-sm8850-overlay.dtbo"},
         ],
