@@ -976,3 +976,18 @@
 		mt-size = <0x100000>;
 	};
  };
+
+&pmih010x_haptics {
+	qcom,vmax-mv = <2000>;
+	qcom,lra-period-us = <5555>;
+	qcom,brake-pattern = /bits/ 8 <0x00>;
+	qcom,brake-disable;
+	qcom,lra-f0-cal-count = <570>;
+	qcom,lra-f0-default = <170>;
+	qcom,lra-f0-max = <180>;
+	qcom,lra-f0-min = <160>;
+	qcom,rev_t_lra_us = <70>;
+	qcom,f0-vmax-mv = <2100>;
+	qcom,custom_vmax_mv = <8500>;
+	status = "ok";
+};

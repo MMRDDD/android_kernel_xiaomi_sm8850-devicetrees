@@ -6,11 +6,23 @@
 /dts-v1/;
 /plugin/;
 
+#include <dt-bindings/clock/qcom,camcc-canoe.h>
+#include <dt-bindings/clock/qcom,cambistmclkcc-canoe.h>
+#include <dt-bindings/clock/qcom,gcc-canoe.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/interconnect/qcom,canoe.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include "nezha-sm8850.dtsi"
 #include "sm8850-uwb-common.dtsi"
 #include "nezha-charger-common.dtsi"
 #include "sm8850-st-nfc-common.dtsi"
 #include "nezha-sm8850-touch.dtsi"
+#include "audio/nezha-audio-mtp.dtsi"
+#include "bt/canoe-peach-bt.dtsi"
+#include "camera/nezha-sm8850-camera-sensor.dtsi"
+#include "display/display/nezha-sde-display.dtsi"
+#include "wlan/canoe-peach-cnss.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Nezha based on SM8850";
@@ -28,6 +40,15 @@
 &mpss_mem {
 	reg = <0x0 0x8aa00000 0x0 0xe100000>;
 };
+&dsm_partition_1_mem {
+	reg = <0x0 0x85000000 0x0 0x4f00000>;
+};
 &dsm_partition_2_mem {
 	reg = <0x0 0x89f00000 0x0 0x100000>;
+};
+
+&wlan_peach {
+	clocks = <&rpmhcc RPMH_RF_CLK1>;
+	clock-names = "rf_clk";
+	msix-match-addr = <0x3000>;
 };
