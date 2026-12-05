@@ -40,6 +40,7 @@
 &soc {
 	qpace: qpace {
 		compatible = "qcom,qpace";
+		qcom,iommu-dma = "bypass";
 		iommus = <&apps_smmu 0x2020 0x13>,
 			 <&apps_smmu 0x2024 0x13>,
 			 <&apps_smmu 0x2028 0x13>,

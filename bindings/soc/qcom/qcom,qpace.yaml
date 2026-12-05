@@ -24,6 +24,9 @@ properties:
 
   dma-coherent: true
 
+  qcom,iommu-dma:
+    const: bypass
+
   interconnects:
     minItems: 1
     maxItems: 1
@@ -36,6 +39,7 @@ required:
   - compatible
   - iommus
   - dma-coherent
+  - qcom,iommu-dma
   - interconnects
   - interrupts
 
