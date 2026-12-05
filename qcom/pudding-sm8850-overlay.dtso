@@ -7,6 +7,9 @@
 /plugin/;
 
 #include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/interconnect/qcom,canoe.h>
+#include <dt-bindings/interconnect/qcom,icc.h>
 #include "pudding-sm8850.dtsi"
 #include "sm8850-st-nfc-common.dtsi"
 #include "pudding-charger-common.dtsi"
@@ -32,4 +35,18 @@
 	clocks = <&rpmhcc RPMH_RF_CLK1>;
 	clock-names = "rf_clk";
 	msix-match-addr = <0x3000>;
+};
+
+&soc {
+	qpace: qpace {
+		compatible = "qcom,qpace";
+		iommus = <&apps_smmu 0x2020 0x13>,
+			 <&apps_smmu 0x2024 0x13>,
+			 <&apps_smmu 0x2028 0x13>,
+			 <&apps_smmu 0x202c 0x13>;
+		dma-coherent;
+		interconnects = <&gem_noc MASTER_QPACE &mc_virt SLAVE_EBI1>;
+		interrupts = <GIC_SPI 224 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 226 IRQ_TYPE_LEVEL_HIGH>;
+	};
 };
