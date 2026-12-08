@@ -1,0 +1,390 @@
+#include "xiaomi-sm8850-common.dtsi"
+
+&soc {
+	wsa_spkr_en1_pinctrl: wsa_spkr_en1_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&spkr_02_sd_n_active>;
+		pinctrl-1 = <&spkr_02_sd_n_sleep>;
+		qcom,lpi-gpios;
+		status = "disabled";
+	};
+
+	wsa_spkr_en2_pinctrl: wsa_spkr_en2_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&spkr_13_sd_n_active>;
+		pinctrl-1 = <&spkr_13_sd_n_sleep>;
+		qcom,lpi-gpios;
+		status = "disabled";
+	};
+
+	cdc_dmic_enable_pinctrl: cdc_dmic_enable_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&cdc_dmic01_enable_active &cdc_dmic45_enable_active>;
+		pinctrl-1 = <&cdc_dmic01_enable_sleep &cdc_dmic45_enable_sleep>;
+		#gpio-cells = <0>;
+	};
+
+	si_pa_L: si_pa_L {
+		compatible = "si,sia91xx";
+		si,si_pa_type = "sia9197x";
+		si,si_pa_reset = <&tlmm 166 0>;
+		pinctrl-names = "si_pa_gpio";
+		pinctrl-0 = <&sia91xx_gpio_L &rev_spk_sw_default &rev_spk_sw_1p8_default>;
+		si,is_digital_pa = <1>;
+		si,si_pa_disable_pin = <0>;
+		channel_num = <0>;
+		spksw-gpio = <&tlmm 174 0>;
+	};
+
+	si_pa_R: si_pa_R {
+		compatible = "si,sia91xx";
+		si,si_pa_type = "sia9197x";
+		si,si_pa_reset = <&tlmm 10 0>;
+		pinctrl-names = "si_pa_gpio";
+		pinctrl-0 = <&sia91xx_gpio_R>;
+		si,is_digital_pa = <1>;
+		si,si_pa_disable_pin = <0>;
+		channel_num = <1>;
+	};
+};
+
+&spf_core_platform {
+	pri_tdm_pinctrl: pri_tdm_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&tdm0_clk_active &tdm0_ws_active &tdm0_sd0_active &tdm0_sd1_active>;
+		pinctrl-1 = <&tdm0_clk_sleep &tdm0_ws_sleep &tdm0_sd0_sleep &tdm0_sd1_sleep>;
+		#gpio-cells = <0>;
+		status = "ok";
+	};
+};
+
+&canoe_snd {
+	qcom,audio-routing =
+		"TX DMIC0", "Digital Mic0",
+		"TX DMIC1", "Digital Mic1",
+		"TX DMIC2", "Digital Mic2",
+		"TX DMIC3", "Digital Mic3",
+		"TX DMIC4", "Digital Mic4",
+		"TX DMIC5", "Digital Mic5",
+		"HAP_IN", "WSA2_HAPT OUT",
+		"RX_TX DEC0_INP", "TX DEC0 MUX",
+		"RX_TX DEC1_INP", "TX DEC1 MUX",
+		"RX_TX DEC2_INP", "TX DEC2 MUX",
+		"RX_TX DEC3_INP", "TX DEC3 MUX",
+		"VA SWR_INPUT", "VA_SWR_CLK",
+		"VA_AIF1 CAP", "VA_SWR_CLK",
+		"VA_AIF2 CAP", "VA_SWR_CLK",
+		"VA_AIF3 CAP", "VA_SWR_CLK",
+		"VA DMIC0", "Digital Mic0",
+		"VA DMIC1", "Digital Mic1",
+		"VA DMIC2", "Digital Mic2",
+		"VA DMIC3", "Digital Mic3",
+		"VA DMIC4", "Digital Mic4",
+		"VA DMIC5", "Digital Mic5";
+
+	qcom,model = "canoe-mtp-snd-card";
+	qcom,wcd-disabled = <1>;
+	qcom,wsa-max-devs = <0>;
+	qcom,mi2s-tdm-is-hw-vote-needed = <1>, <1>, <1>, <1>, <1>, <1>, <1>;
+	qcom,tdm-max-slots = <2>;
+	qcom,tdm-clk-attribute = <4>, <4>, <4>, <4>, <4>, <4>, <4>, <4>;
+	qcom,audio-core-list = <0>, <1>;
+	qcom,dedicated-wsa2;
+	qcom,msm-mbhc-usbc-audio-supported = <0>;
+	qcom,wcn-bt = <1>;
+	qcom,ext-disp-audio-rx = <1>;
+	qcom,tdm-audio-intf = <1>;
+	qcom,pri-mi2s-gpios = <&pri_tdm_pinctrl>;
+	qcom,cdc-dmic-enable-gpios = <&cdc_dmic_enable_pinctrl>;
+	qcom,cdc-dmic01-gpios = <&cdc_dmic01_gpios>;
+	qcom,cdc-dmic23-gpios = <&cdc_dmic23_gpios>;
+	qcom,cdc-dmic45-gpios = <&cdc_dmic45_gpios>;
+	asoc-codec = <&stub_codec>, <&lpass_cdc>,
+		     <&wcd939x_codec>, <&swr_haptics>;
+	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
+			   "wcd939x_codec", "swr-haptics";
+	qcom,msm_audio_ssr_devs = <&audio_gpr>, <&lpi_tlmm>,
+			<&lpass_cdc>, <&lpass_bt_swr>;
+	qcom,upd_backends_used = "wsa";
+	qcom,upd_lpass_reg_addr = <0x6B00418 0x6B14020>;
+	qcom,upd_ear_pa_reg_addr = <0x3430>;
+};
+
+&lpass_cdc {
+	qcom,num-macros = <5>;
+};
+
+&wcd939x_codec {
+	status = "disabled";
+};
+
+&wcd939x_rst_gpio {
+	status = "disabled";
+};
+
+&swr0 {
+	status = "disabled";
+};
+
+&wsa884x_0220 {
+	status = "disabled";
+};
+
+&wsa884x_0221 {
+	status = "disabled";
+};
+
+&wcd_usbss {
+	status = "disabled";
+};
+
+&lpass_bt_swr {
+	status = "ok";
+};
+
+&qupv3_se13_i2c {
+	status = "ok";
+
+	sipa_i2c_L: sipa_i2c_L@6E {
+		compatible = "si,sia91xx-i2c";
+		reg = <0x6e>;
+		si,sipa-dev = <&si_pa_L>;
+		sound-name-prefix = "SpkrLeft";
+	};
+
+	sipa_i2c_R: sipa_i2c_R@6C {
+		compatible = "si,sia91xx-i2c";
+		reg = <0x6c>;
+		si,sipa-dev = <&si_pa_R>;
+		sound-name-prefix = "SpkrRight";
+	};
+};
+
+&pmh0110_g_gpios {
+	rev_spk_sw_default: rev_spk_sw_default {
+		pins = "gpio5";
+		function = "paired";
+		input-enable;
+		output-disable;
+		power-source = <2>;
+	};
+
+	rev_spk_sw_1p8_default: rev_spk_sw_1p8_default {
+		pins = "gpio6";
+		function = "paired";
+		input-disable;
+		output-enable;
+		power-source = <1>;
+	};
+};
+
+&tlmm {
+	cdc_dmic_enable_pins: cdc_dmic_enable_pins {
+		cdc_dmic01_enable_active: cdc_dmic01_enable_active {
+			mux {
+				pins = "gpio164";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio164";
+				drive-strength = <8>;
+				bias-pull-up;
+				output-high;
+			};
+		};
+
+		cdc_dmic01_enable_sleep: cdc_dmic01_enable_sleep {
+			mux {
+				pins = "gpio164";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio164";
+				drive-strength = <2>;
+				bias-disable;
+				output-low;
+			};
+		};
+
+		cdc_dmic45_enable_active: cdc_dmic45_enable_active {
+			mux {
+				pins = "gpio165";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio165";
+				drive-strength = <8>;
+				bias-pull-up;
+				output-high;
+			};
+		};
+
+		cdc_dmic45_enable_sleep: cdc_dmic45_enable_sleep {
+			mux {
+				pins = "gpio165";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio165";
+				drive-strength = <2>;
+				bias-disable;
+				output-low;
+			};
+		};
+	};
+
+	tdm0_clk_active: tdm0_clk_active {
+		mux {
+			pins = "gpio122";
+			function = "i2s0_sck";
+		};
+		config {
+			pins = "gpio122";
+			drive-strength = <8>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+	tdm0_clk_sleep: tdm0_clk_sleep {
+		mux {
+			pins = "gpio122";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio122";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	tdm0_sd0_active: tdm0_sd0_active {
+		mux {
+			pins = "gpio123";
+			function = "i2s0_data0";
+		};
+		config {
+			pins = "gpio123";
+			drive-strength = <4>;
+			bias-disable;
+		};
+	};
+
+	tdm0_sd0_sleep: tdm0_sd0_sleep {
+		mux {
+			pins = "gpio123";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio123";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	tdm0_sd1_active: tdm0_sd1_active {
+		mux {
+			pins = "gpio124";
+			function = "i2s0_data1";
+		};
+		config {
+			pins = "gpio124";
+			drive-strength = <4>;
+			bias-pull-down;
+		};
+	};
+
+	tdm0_sd1_sleep: tdm0_sd1_sleep {
+		mux {
+			pins = "gpio124";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio124";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	tdm0_ws_active: tdm0_ws_active {
+		mux {
+			pins = "gpio125";
+			function = "i2s0_ws";
+		};
+		config {
+			pins = "gpio125";
+			drive-strength = <4>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+	tdm0_ws_sleep: tdm0_ws_sleep {
+		mux {
+			pins = "gpio125";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio125";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	sia91xx_gpio_L: sia91xx_gpio_L {
+		mux {
+			pins = "gpio166";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio166";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	sia91xx_gpio_R: sia91xx_gpio_R {
+		mux {
+			pins = "gpio10";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio10";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	wcd_usbss_reset_active: wcd_usbss_reset_active {
+		mux {
+			pins = "gpio162";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio162";
+			drive-strength = <16>;
+			output-high;
+		};
+	};
+
+	wcd_usbss_reset_sleep: wcd_usbss_reset_sleep {
+		mux {
+			pins = "gpio162";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio162";
+			drive-strength = <16>;
+			bias-disable;
+			output-low;
+		};
+	};
+};
