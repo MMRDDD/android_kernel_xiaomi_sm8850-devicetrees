@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,alor-gcc.h>
+#include <dt-bindings/clock/qcom,alor-camcc.h>
+#include <dt-bindings/clock/qcom,cambistmclkcc-canoe.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/interconnect/qcom,alor.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include "shuntian-sm8845.dtsi"
+#include "shuntian-sm8845-touch.dtsi"
+#include "shuntian-sm8845-keyboard.dtsi"
+#include "alor-pm7550ba-pmd802x.dtsi"
+#include "shuntian-sm8845-thermal.dtsi"
+#include "shuntian-charger-common.dtsi"
+#include "shuntian-ntag.dtsi"
+#include "shuntian-usb.dtsi"
+#include "audio/shuntian-audio-mtp.dtsi"
+#include "bt/alor-wcn7750-bt.dtsi"
+#include "camera/shuntian-sm8845-camera-sensor.dtsi"
+#include "display/display/shuntian/shuntian-sde-display.dtsi"
+#include "wlan/alor-wcn7750.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Shuntian based on SM8845";
+	compatible = "qcom,alor-mtp", "qcom,alor", "qcom,mtp", "qcom,alorp-mtp", "qcom,alorp";
+	qcom,msm-id = <685 0x10000>, <727 0x10000>;
+	qcom,board-id = <0x10008 0>;
+	xiaomi,miboard-id = <0xA 0>;
+};

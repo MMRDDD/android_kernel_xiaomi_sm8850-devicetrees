@@ -88,7 +88,8 @@ ALOR_BOARDS += \
 		alor-qrd-overlay.dtbo \
 		alor-qrd-peach-overlay.dtbo \
 		alor-qrd-ufcs-overlay.dtbo \
-		alor-xr-mtp-overlay.dtbo
+		alor-xr-mtp-overlay.dtbo \
+		shuntian-sm8845-overlay.dtbo
 
 NOAPQ_ALOR_BOARDS += \
 		alor-rumi-overlay.dtbo

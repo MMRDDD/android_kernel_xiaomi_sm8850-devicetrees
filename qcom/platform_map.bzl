@@ -206,6 +206,23 @@ _platform_map = {
             {"name": "athens-sm8850-overlay.dtbo"},
         ],
     },
+    "shuntian": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "alor.dtb"},
+            {
+                "name": "alorp.dtb",
+                "apq": True,
+            },
+            {
+                "name": "alorp-iot.dtb",
+                "apq": True,
+            },
+        ],
+        "dtbo_list": [
+            {"name": "shuntian-sm8845-overlay.dtbo"},
+        ],
+    },
     "alor": {
         "dtb_list": [
             # keep sorted
@@ -235,6 +252,7 @@ _platform_map = {
             {"name": "alor-qrd-ufcs-overlay.dtbo"},
             {"name": "alor-rumi-overlay.dtbo"},
             {"name": "alor-xr-mtp-overlay.dtbo"},
+            {"name": "shuntian-sm8845-overlay.dtbo"},
         ],
     },
     "alor-le": {
