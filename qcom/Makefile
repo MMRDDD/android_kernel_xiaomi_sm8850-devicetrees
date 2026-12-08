@@ -61,7 +61,8 @@ XIAOMI_BOARDS += \
 		pudding-sm8850-overlay.dtbo \
 		pandora-sm8850-overlay.dtbo \
 		popsicle-sm8850-overlay.dtbo \
-		byron-sm8850-overlay.dtbo
+		byron-sm8850-overlay.dtbo \
+		songyuan-sm8850-overlay.dtbo
 MYRON_WHALE_BOARDS += myron-sm8850-whale-overlay.dtbo
 
 canoe-dtb-$(CONFIG_ARCH_CANOE) += \
