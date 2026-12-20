@@ -174,7 +174,6 @@
 	wcd_equ_global = <0xF0>;
 	wcd_equ_host = <0xC0>;
 	maximum_speed = "super-speed";
-	host-force-gen1;
 };
 &wcd_usbss {
 	wcd-usb-sbu-compliance;
